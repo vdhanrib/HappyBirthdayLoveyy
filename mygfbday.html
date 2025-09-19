@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Happy Birthday Maja 🎉</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Courier New', monospace;
+      background: #f5e6ca;
+      color: #4b2e2e;
+      text-align: center;
+      overflow-x: hidden;
+    }
+
+    h1 {
+      font-size: 3em;
+      margin-top: 30px;
+      animation: typewriter 4s steps(30) 1s 1 normal both;
+      border-right: 3px solid #4b2e2e;
+      display: inline-block;
+      white-space: nowrap;
+      overflow: hidden;
+    }
+
+    @keyframes typewriter {
+      from { width: 0; }
+      to { width: 100%; }
+    }
+
+    .container {
+      margin-top: 30px;
+    }
+
+    .btn {
+      background: #b08968;
+      color: white;
+      border: none;
+      padding: 12px 25px;
+      font-size: 18px;
+      margin: 10px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      background: #7f5539;
+    }
+
+    /* Centered video popup */
+    .video-popup {
+      display: none;
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 1000;
+      background: #fffaf0;
+      padding: 15px;
+      border: 6px solid #b08968;
+      border-radius: 15px;
+      box-shadow: 0px 0px 20px rgba(0,0,0,0.5);
+    }
+
+    .video-popup video {
+      width: 80vw;
+      max-width: 700px;
+      border-radius: 10px;
+    }
+
+    .postcard {
+      display: none;
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: #fffaf0;
+      border: 5px solid #d6ccc2;
+      padding: 30px;
+      width: 400px;
+      box-shadow: 8px 8px 25px rgba(0,0,0,0.4);
+      font-family: 'Georgia', serif;
+      z-index: 1100;
+      animation: fadeIn 0.8s;
+    }
+
+    .postcard h2 {
+      font-family: 'Brush Script MT', cursive;
+      color: #7f5539;
+    }
+
+    .close-btn {
+      background: #b08968;
+      color: white;
+      border: none;
+      padding: 10px 18px;
+      font-size: 16px;
+      margin-top: 15px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .close-btn:hover {
+      background: #7f5539;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translate(-50%, -40%); }
+      to { opacity: 1; transform: translate(-50%, -50%); }
+    }
+  </style>
+</head>
+<body>
+  <h1>Happy Birthday, Maja! 🎂✨</h1>
+
+  <div class="container">
+    <button class="btn" onclick="playVideo()">🎥 Play Birthday Video</button>
+  </div>
+
+  <!-- Background Music -->
+  <audio id="bgMusic" autoplay loop>
+    <source src="happy-birthday-song-vintage-style.mp3" type="audio/mp3">
+  </audio>
+
+</div>
+
+  <div class="container"> 
+    <div class="polaroid"> 
+    <img src="551024958_714068531651497_3126512946216153884_n copy.jpg" alt="Maja" height="400px" width="350px"> 
+    <p style="margin-top:10px;font-style:italic;">A beautiful memory 💕</p> 
+  
+  </div>
+  <!-- Video Popup -->
+  <div class="video-popup" id="videoPopup">
+    <video id="birthdayVideo" controls>
+      <source src="546714660_25067651856192138_8325642331111785747_n.mp4" type="video/mp4">
+      Your browser does not support the video tag.
+    </video>
+  </div>
+
+  <!-- Postcard -->
+  <div class="postcard" id="postcard">
+    <h2>Dear Maja 💌</h2>
+    <p>
+      On this special day, I just want to remind you how much you mean to me.  
+      You light up my world with your smile, your kindness, and your love.  
+      May your birthday be as beautiful, magical, and vintage as this little surprise.  
+      Here’s to more memories, laughter, and adventures together. 💕
+    </p>
+    <button class="close-btn" onclick="closePostcard()">Close</button>
+  </div>
+
+  <script>
+    const bgMusic = document.getElementById('bgMusic');
+    const videoPopup = document.getElementById('videoPopup');
+    const video = document.getElementById('birthdayVideo');
+    const postcard = document.getElementById('postcard');
+
+    function playVideo() {
+      // stop the music first
+      bgMusic.pause();
+      bgMusic.currentTime = 0;
+
+      // show popup and play video
+      videoPopup.style.display = 'block';
+      video.play();
+
+      // when video ends → close popup & show postcard
+      video.onended = function() {
+        videoPopup.style.display = 'none';
+        postcard.style.display = 'block';
+      }
+    }
+
+    function closePostcard() {
+      postcard.style.display = 'none';
+    }
+  </script>
+</body>
+</html>
